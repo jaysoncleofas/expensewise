@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+/tmp/
+
+# Database
+*.db
+*.sqlite
+
+# Uploads (keep structure but ignore files)
+uploads/receipts/*
+uploads/avatars/*
+!uploads/receipts/.gitkeep
+!uploads/avatars/.gitkeep
+
+# Docker
+docker-compose.override.yml
+
+# Build outputs
+*.pyc
+.pytest_cache/
+coverage/

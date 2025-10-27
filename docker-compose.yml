@@ -1,0 +1,53 @@
+services:
+  # MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: expensewise_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: expensewise
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_USER: expensewise_user
+      MYSQL_PASSWORD: expensewise_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # Backend API
+  backend:
+    build: ./backend
+    container_name: expensewise_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: mysql+pymysql://expensewise_user:expensewise_password@db:3306/expensewise
+      SECRET_KEY: change-this-secret-key-in-production
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+    depends_on:
+      db:
+        condition: service_healthy
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Frontend
+  frontend:
+    build: ./frontend
+    container_name: expensewise_frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      API_BASE_URL: http://localhost:8000/api
+    depends_on:
+      - backend
+    command: npm run dev
+
+volumes:
+  mysql_data:
+
