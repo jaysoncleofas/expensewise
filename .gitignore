@@ -46,10 +46,10 @@ logs/
 *.sqlite
 
 # Uploads (keep structure but ignore files)
-uploads/receipts/*
-uploads/avatars/*
-!uploads/receipts/.gitkeep
-!uploads/avatars/.gitkeep
+backend/uploads/receipts/*
+backend/uploads/avatars/*
+!backend/uploads/receipts/.gitkeep
+!backend/uploads/avatars/.gitkeep
 
 # Docker
 docker-compose.override.yml
